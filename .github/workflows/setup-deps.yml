@@ -1,0 +1,20 @@
+name: Shared dependencies
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: setup-deps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deps:
+    uses: vivek09thakur/Shared_Github_Workflows/.github/workflows/setup-deps.yml@v1
+    with:
+      fail-on-conflict: true
